@@ -18,7 +18,7 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 const U = {
   root: null, lang: "", nick: "", bet: 0, nBalls: 1, auto: !1, busy: !1, shown: 0, roll: 0, combo: 0, open: !0, tasksOn: !1,
   state: null, list: null, boardAt: 0, boardBusy: !1, watch: null, log: [], pegs: [],
-  sound: "0" !== lsGet("pb_snd"), music: "1" === lsGet("pb_bgm")
+  sound: "0" !== lsGet("pb_snd"), music: "0" !== lsGet("pb_bgm")   // 第一次玩預設開音樂；玩家關掉後記住
 };
 let el = {};
 
@@ -96,6 +96,7 @@ function injectCss() {
 .pb-play{display:block;width:100%;margin-top:16px;padding:14px;border:none;border-radius:13px;background:linear-gradient(90deg,var(--violet),var(--gold-bright));color:#160b26;font-family:'Cinzel Decorative','Noto Sans TC',serif;font-size:15px;font-weight:700;letter-spacing:1px;cursor:pointer;box-shadow:0 4px 14px rgba(201,162,74,.3)}
 .pb-play:active:not(:disabled){transform:scale(.97)}
 .pb-play:disabled{opacity:.45;cursor:default;box-shadow:none}
+.pb-tip{text-align:center;font-size:12.5px;line-height:1.7;color:var(--muted);margin:10px 4px 0}
 .pb-result{text-align:center;min-height:30px;margin:12px 0 4px;font-size:15px;color:var(--gold-bright)}
 .pb-result.big{font-size:21px;text-shadow:0 0 14px rgba(232,196,104,.8)}
 .pb-log{font-size:12px;color:var(--muted);font-family:'Space Mono',monospace}
@@ -132,6 +133,7 @@ function build() {
  <div class="pb-bets" data-pb="bets"></div>
  <div class="pb-opts" data-pb="opts"></div>
  <button type="button" class="pb-play" data-pb="play"></button>
+ <p class="pb-tip">${dc("彈珠在台上彈跳，理智要在心裡站好！ 獎池雖然閃亮亮，但荷包與時間更重要～設好停損點，輕鬆彈幾局，開心最重要！", "Let the ball bounce, but keep a cool head! The prize pool may sparkle, but your wallet and your time matter more. Set a stop-loss, play a few relaxed rounds, and have fun!")}</p>
  <div class="pb-result" data-pb="result"></div>
  <div class="pb-log" data-pb="log"></div>
 </div>
@@ -171,9 +173,10 @@ function build() {
   };
   el.play.onclick = () => play();
   el.snd.onclick = () => { U.sound = !U.sound; lsSet("pb_snd", U.sound ? "1" : "0"); initAudio(); render(); };
-  el.bgm.onclick = () => { U.music = !U.music; lsSet("pb_bgm", U.music ? "1" : "0"); U.music ? initAudio() : bgmStop(); render(); };
+  el.bgm.onclick = () => { U.music = !U.music; lsSet("pb_bgm", U.music ? "1" : "0"); yieldToGame && (U.music = !0, yieldToGame = !1, lsSet("pb_bgm", "1")); U.music ? initAudio() : bgmStop(); render(); };
   el.refresh.onclick = () => loadBoard(!0);
   el.taskpanel.onclick = ev => { const b = ev.target.closest("button[data-pb-task]"); b && !b.disabled && claimTask(b); };
+  root.addEventListener("pointerdown", () => { (U.sound || U.music) && initAudio(); });
   U.root = root;
   renderLog();
 }
@@ -189,7 +192,7 @@ function snd(f, d = .08, type = "triangle", v = .13, delay = 0) {
 const buzz = n => { try { onScreen() && navigator.vibrate && navigator.vibrate(n); } catch (e) {} };
 
 /* ===== BGM（即時合成循環曲：Am-F-C-G，132 BPM）。開彈珠台音樂時先暫停遊戲背景音樂，離開再接回去 ===== */
-let bgmTimer = null, bgmGain = null, bStep = 0, nextT = 0, nbuf = null, pausedGameBgm = !1;
+let bgmTimer = null, bgmGain = null, bStep = 0, nextT = 0, nbuf = null, pausedGameBgm = !1, yieldToGame = !1;
 const BPM = 132, SPS = 60 / BPM / 4, midi = n => 440 * Math.pow(2, (n - 69) / 12);
 const CH = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];
 const LEAD = [[81,0,0,79,0,76,0,0,81,0,0,84,0,83,0,81],[77,0,0,81,0,79,0,0,77,0,0,76,0,77,0,81],[76,0,0,79,0,84,0,0,83,0,0,79,0,76,0,79],[79,0,0,83,0,86,0,0,83,0,81,0,79,0,0,0]];
@@ -207,7 +210,7 @@ function sched(s, t) {
 }
 function bgmTick() { if (AC.currentTime - nextT > 1) nextT = AC.currentTime + .06; while (nextT < AC.currentTime + .15) { sched(bStep, nextT); nextT += SPS; bStep++; } }
 function bgmStart() {
-  if (!AC || bgmTimer || !U.music || !U.open || !onScreen()) return;
+  if (!AC || "running" !== AC.state || bgmTimer || yieldToGame || !U.music || !U.open || !onScreen()) return;
   if (!bgmGain) {
     bgmGain = AC.createGain(); const c = AC.createDynamicsCompressor(); bgmGain.connect(c); c.connect(AC.destination);
     nbuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate); const d = nbuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -223,8 +226,15 @@ function bgmStop() {
 function duck() { if (!bgmGain || !bgmTimer) return; const n = AC.currentTime; bgmGain.gain.cancelScheduledValues(n); bgmGain.gain.setTargetAtTime(.15, n, .02); bgmGain.gain.setTargetAtTime(.5, n + .9, .25); }
 function initAudio() {
   if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
-  AC && "suspended" === AC.state && AC.resume(); bgmStart();
+  if (!AC) return;
+  // 瀏覽器還不准出聲時（例如 iPhone 要等玩家點畫面）先不開音樂，也先不暫停遊戲音樂
+  "running" === AC.state ? bgmStart() : AC.resume().then(bgmStart).catch(() => {});
 }
+// 玩家在彈珠台頁面自己打開遊戲背景音樂：彈珠台音樂讓開，避免兩首疊在一起
+(function () {
+  const game = document.getElementById("bgm-audio");
+  game && game.addEventListener("play", () => { if (bgmTimer) { yieldToGame = !0; pausedGameBgm = !1; bgmStop(); U.root && render(); } });
+})();
 document.addEventListener("visibilitychange", () => { AC && (document.hidden ? AC.suspend() : AC.resume()); });
 
 /* ===== 特效 ===== */
@@ -351,7 +361,7 @@ function render() {
     el.lv.innerHTML = `<div><span>${dc("消費等級", "Spend level")} Lv.${lv + 1}</span><span>${dc("彈珠台累計消費", "Total pinball spend")} ${short(d.spent || 0)}${next ? " / " + short(next) : "　MAX"}</span></div><div class="pb-bar"><i style="width:${next ? Math.min(100, (d.spent || 0) / next * 100) : 100}%"></i></div>`;
   }
   el.snd.textContent = U.sound ? dc("音效 開", "SFX on") : dc("音效 關", "SFX off");
-  el.bgm.textContent = U.music ? dc("音樂 開", "Music on") : dc("音樂 關", "Music off");
+  el.bgm.textContent = U.music && !yieldToGame ? dc("音樂 開", "Music on") : dc("音樂 關", "Music off");
   el.bets.innerHTML = PB_BETS.map((b, i) => `<button type="button" data-i="${i}" class="${b === U.bet ? "on" : ""}" ${i > lv || U.busy ? "disabled" : ""}>${i > lv ? dc("鎖 ", "🔒") : ""}${short(b)}</button>`).join("");
   el.opts.innerHTML = [1, 3, 5].map(k => `<button type="button" data-n="${k}" class="${k === U.nBalls ? "on" : ""}" ${U.busy ? "disabled" : ""}>${k} ${dc("顆", "balls")}</button>`).join("") + `<button type="button" data-auto="1" class="${U.auto ? "on" : ""}">${dc("自動", "Auto")} ${U.auto ? dc("開", "on") : dc("關", "off")}</button>`;
   el.slotDivs.forEach((x, k) => { x.querySelector(".pb-amt").textContent = short(U.bet * PB_SLOTS[k].m); });
@@ -532,7 +542,7 @@ function setOpen(on) {
   on || (U.auto = !1, bgmStop());
   render(); renderTasks();
 }
-function leave() { U.auto = !1; bgmStop(); clearInterval(U.watch); U.watch = null; }
+function leave() { U.auto = !1; yieldToGame = !1; bgmStop(); clearInterval(U.watch); U.watch = null; }
 function startWatch() {
   if (U.watch) return;
   let n = 0;
@@ -560,6 +570,7 @@ async function renderTab(host) {
   if (!U.root.isConnected) return;
   U.tasksOn = cfg.tasks;
   setOpen(open);
+  open && U.music && initAudio();   // 點分頁進來就開始播
   loadBoard(!1);
 }
 return { renderTab };
