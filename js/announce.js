@@ -8,35 +8,25 @@
    英文版是選填：沒寫 en 的話，英文介面也顯示中文。
    這個是「每個版本一次」的更新說明；原本 GM 面板的「📜 公告 / GM 留言」另外照舊，兩者互不影響。 */
 const ANNOUNCE = {
-  v: '2026-11-20b',
-  title: '🌙 新小遊戲「月影塔羅舖」上線：累計營業送神秘碎片、有排行榜',
+  v: '2026-11-30a',
+  title: '🎯 新主玩法「命運彈珠台」：每週消費榜瓜分獎勵池',
   add: [
-    '<b>月影塔羅舖</b>：在「小遊戲」分頁點 🌙 進入。經營一間塔羅小店，白天接待客人、打烊後外出進貨與合成，每天都是一次新的經營',
-    '<b>營業里程碑</b>：累計營業天數<b>第一次</b>達到 <b>10、20、30 天</b>，各送 <b>🧩神秘碎片 ×10</b>（直接放進背包，信箱也會通知）。重開新局會接著累計，每個里程碑只送一次',
-    '<b>排行榜</b>：遊戲主頁和打烊畫面都有「🏆 排行榜與里程碑」，可看累計天數榜、賺錢榜（累計營業額，是店內金幣），前 20 名＋你的名次',
-    '<b>雲端存檔</b>：存檔、圖鑑、結局會自動同步，手機和電腦登入同一個帳號就能接著玩',
-    '<b>新手教學</b>：第一次開店會有圖示引導，帶你走完背包、開店、賣貨、打烊；右上角「？」可以重看'
+    '<b>命運彈珠台</b>：點上方「🎯 命運彈珠台」分頁進入，用遊戲金幣投球。亮起的幸運釘有加碼，連續落入高倍槽會觸發連擊',
+    '<b>投注解鎖</b>：從 1,000 起跳，彈珠台累計消費越多，可選的投注額越高（最高 100,000,000）',
+    '<b>獎勵池</b>：全服彈珠台消費的 1% 進入本週獎勵池（不會多扣你的金幣）',
+    '<b>每週消費榜</b>：每週一 00:00（GMT+8）結算，第 1 名分獎勵池 <b>50%</b>、第 2 名 <b>30%</b>、第 3 名 <b>20%</b>，自動發到帳戶並寄信箱通知；沒人拿到的部分結轉下週'
   ],
-  chg: [
-    '月影塔羅舖：<b>點一下貨品＝查看貨品資料</b>（種類、等級、格數、基礎價值、進價），手機也看得到；備貨時資料卡上有「↻ 旋轉」按鈕',
-    '月影塔羅舖：營業中貨品<b>只能拖到櫃檯</b>賣出，點一下不會再直接上櫃檯，避免誤觸',
-    '「🎒 塔羅背包亂鬥」已從小遊戲分頁移除'
-  ],
+  chg: [],
   fix: [],
   en: {
-    title: '🌙 New minigame "Moonshadow Tarot Shop": Mystery Shards for total days played, with leaderboards',
+    title: '🎯 New main game "Fate Pinball": split the prize pool on the weekly spending board',
     add: [
-      '<b>Moonshadow Tarot Shop</b>: tap 🌙 in the Minigames tab. Run a small tarot shop: serve customers by day, restock and craft after closing',
-      '<b>Milestones</b>: the <b>first time</b> your total days open reaches <b>10, 20 and 30</b>, you get <b>🧩 Mystery Shard x10</b> each (added to your inventory, with a mailbox notice). Days keep adding up across new runs; each milestone pays once',
-      '<b>Leaderboards</b>: tap "🏆 排行榜與里程碑" on the main page or the closing screen for the total-days board and the earnings board (total revenue in shop coins), top 20 plus your rank',
-      '<b>Cloud save</b>: saves, the codex and endings sync automatically, so you can continue on another device with the same account',
-      '<b>Tutorial</b>: your first shop day now has a guided walkthrough (bag, opening, selling, closing); replay it with the "?" button'
+      '<b>Fate Pinball</b>: open the "🎯 Fate Pinball" tab and play with game coins. Glowing lucky pegs pay extra, and chaining high slots builds a combo',
+      '<b>Bet unlocks</b>: start at 1,000; the more you spend in pinball, the higher the bets you unlock (up to 100,000,000)',
+      '<b>Prize pool</b>: 1% of all pinball spending goes into the weekly pool (nothing extra is taken from you)',
+      '<b>Weekly spending board</b>: settles every Monday 00:00 (GMT+8). #1 gets <b>50%</b> of the pool, #2 <b>30%</b>, #3 <b>20%</b>, paid automatically with a mailbox notice; unclaimed shares roll over'
     ],
-    chg: [
-      'Moonshadow Tarot Shop: <b>tap an item to see its details</b> (type, tier, size, base value, cost), including on phones; while stocking, the card has a "↻ Rotate" button',
-      'Moonshadow Tarot Shop: while selling, items can <b>only be dragged</b> to the counter; tapping no longer places them, so no more accidental picks',
-      '"🎒 Backpack Brawl" has been removed from the Minigames tab'
-    ],
+    chg: [],
     fix: []
   }
 };

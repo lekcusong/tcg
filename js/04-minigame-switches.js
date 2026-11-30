@@ -4,6 +4,7 @@
 /* ===== 🎮 小遊戲總開關（GM）— 一個 kv 鍵 config:minigame_switches 存各小遊戲開關，沒設定過＝開啟；GM 本人不受影響（可進去測試）===== */
 const MG_KEY = "config:minigame_switches";
 const MG_LIST = [
+  { id: "pinball", icon: "🎯", zh: "命運彈珠台", en: "Fate Pinball" },
   { id: "bomb", icon: "💣", zh: "全服數字炸彈", en: "Bomb Map" },
   { id: "match3", icon: "🔮", zh: "塔羅三消", en: "Tarot Match-3" },
   { id: "potion", icon: "⚗️", zh: "煉金藥水排序", en: "Alchemy Sort" },
@@ -474,3 +475,7 @@ function lazyRenderTab(key, e, run) {
 function match3RenderTab(e) { return lazyRenderTab("m3", e, () => M3.renderTab(e)); }
 function potionRenderTab(e) { return lazyRenderTab("pot", e, () => GPOT.renderTab(e)); }
 function ballpitRenderTab(e) { return lazyRenderTab("bp", e, () => BP.renderTab(e)); }
+function pinballRenderTab(e) {
+  if (__lazyDone.pb) return PBUI.renderTab(e);
+  return lazyRenderTab("pb", e, () => "pinball" === zl.tab ? PBUI.renderTab(e) : void 0);
+}
