@@ -8,25 +8,29 @@
    英文版是選填：沒寫 en 的話，英文介面也顯示中文。
    這個是「每個版本一次」的更新說明；原本 GM 面板的「📜 公告 / GM 留言」另外照舊，兩者互不影響。 */
 const ANNOUNCE = {
-  v: '2026-11-30a',
-  title: '🎯 新主玩法「命運彈珠台」：每週消費榜瓜分獎勵池',
+  v: '2026-12-04b',
+  title: '🔧 伺服器優化與玩法調整',
   add: [
-    '<b>命運彈珠台</b>：點上方「🎯 命運彈珠台」分頁進入，用遊戲金幣投球。亮起的幸運釘有加碼，連續落入高倍槽會觸發連擊',
-    '<b>投注解鎖</b>：從 1,000 起跳，彈珠台累計消費越多，可選的投注額越高（最高 100,000,000）',
-    '<b>獎勵池</b>：全服彈珠台消費的 1% 進入本週獎勵池（不會多扣你的金幣）',
-    '<b>每週消費榜</b>：每週一 00:00（GMT+8）結算，第 1 名分獎勵池 <b>50%</b>、第 2 名 <b>30%</b>、第 3 名 <b>20%</b>，自動發到帳戶並寄信箱通知；沒人拿到的部分結轉下週'
+    '新增 <b>🏪 NPC 商店</b>（在「職業和熔爐」頁）：材料、成品、羽毛都可以直接跟 NPC 買賣，價格跟著萬物熔爐當天的分數浮動，每天都不一樣'
   ],
-  chg: [],
+  chg: [
+    '玩家拍賣行已關閉，只保留 <b>古董拍賣</b>',
+    '為了讓伺服器更穩定，下列玩法已下架：<b>命運彈珠台</b>、<b>月影塔羅舖</b>、<b>江湖倖存者</b>、<b>全服數字炸彈</b>',
+    '大幅減少背景連線：畫面閒置 5 分鐘後會暫停自動更新，一動就恢復',
+    '世界Boss、賽馬場、聊天室的更新頻率調整，畫面會稍微慢幾秒更新，屬正常現象'
+  ],
   fix: [],
   en: {
-    title: '🎯 New main game "Fate Pinball": split the prize pool on the weekly spending board',
+    title: '🔧 Server optimisation & game changes',
     add: [
-      '<b>Fate Pinball</b>: open the "🎯 Fate Pinball" tab and play with game coins. Glowing lucky pegs pay extra, and chaining high slots builds a combo',
-      '<b>Bet unlocks</b>: start at 1,000; the more you spend in pinball, the higher the bets you unlock (up to 100,000,000)',
-      '<b>Prize pool</b>: 1% of all pinball spending goes into the weekly pool (nothing extra is taken from you)',
-      '<b>Weekly spending board</b>: settles every Monday 00:00 (GMT+8). #1 gets <b>50%</b> of the pool, #2 <b>30%</b>, #3 <b>20%</b>, paid automatically with a mailbox notice; unclaimed shares roll over'
+      'New <b>🏪 NPC Shop</b> (Profession tab): buy and sell materials, crafted items and Feathers. Prices follow the Alchemy Furnace daily score, so they change every day'
     ],
-    chg: [],
+    chg: [
+      'The player auction house is closed; only the <b>Antique Auction</b> remains',
+      'To keep the server stable, these games have been retired: <b>Fate Pinball</b>, <b>Moonshadow Tarot Shop</b>, <b>Jianghu Survivors</b>, <b>Bomb Map</b>',
+      'Far fewer background requests: auto-refresh pauses after 5 minutes idle and resumes as soon as you interact',
+      'World Boss, Star Race and chat refresh a few seconds less often — this is expected'
+    ],
     fix: []
   }
 };

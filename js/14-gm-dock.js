@@ -52,7 +52,8 @@ const GM_DOCK_VALID = {
   tn: () => zl.tab === "arena" && zl.arnView === "tournament",
   rg: () => zl.tab === "arena" && zl.arnView === "gear",
   pg: () => zl.tab === "farm" && zl.farmSubTab === "pet",
-  af: () => zl.tab === "profession" && zl.profView === "furnace"
+  af: () => zl.tab === "profession" && zl.profView === "furnace",
+  npc: () => zl.tab === "profession" && zl.profView === "npcshop"
 };
 const GM_DOCK_OPEN = {};   /* dockKey -> { detailId: isOpen }，跨重繪保留每個摺疊窗的開合 */
 const GM_DOCK_CACHE = {};  /* dockKey -> 上次渲染好的 HTML，dock 被整頁重繪砍掉重建時先畫舊內容，避免頁面變矮造成捲動跳動 */
