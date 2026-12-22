@@ -56,7 +56,7 @@
   }
 
   function check() {
-    if (showing || Date.now() < snoozeUntil) return Promise.resolve(false);
+    if (showing || document.getElementById("jh-overlay") || Date.now() < snoozeUntil) return Promise.resolve(false);
     lastCheck = Date.now();
     // no-cache：每次都向伺服器確認（沒變動時只會回 304，流量很小）
     return fetch("index.html?_=" + Date.now(), { cache: "no-cache" })

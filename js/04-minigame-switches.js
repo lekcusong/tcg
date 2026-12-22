@@ -7,6 +7,7 @@ const MG_LIST = [
   { id: "match3", icon: "🔮", zh: "塔羅三消", en: "Tarot Match-3" },
   { id: "potion", icon: "⚗️", zh: "煉金藥水排序", en: "Alchemy Sort" },
   { id: "ballpit", icon: "🎱", zh: "塔羅彈珠", en: "Tarot Ball Pit" },
+  { id: "jianghu", icon: "⚔️", zh: "江湖倖存者", en: "Jianghu Survivor" },
   { id: "starrace", icon: "🐎", zh: "賽馬場", en: "Star Race" },
   { id: "roulette", icon: "🎡", zh: "塔羅輪盤", en: "Tarot Roulette" },
   { id: "appraise", icon: "🔍", zh: "古董鑒定", en: "Antique Appraisal" }
@@ -135,7 +136,39 @@ async function mgSetAll(on) {
 // 整支遊戲包在 !function(){...}() 裡，面板按鈕的 inline onclick 要靠 window 才找得到函式
 window.mgToggle = mgToggle; window.mgSetAll = mgSetAll; window.mgLinkClick = mgLinkClick;
 
-/* 江湖倖存者、月影塔羅舖已於 2026-12 移除 */
+/* 月影塔羅舖已於 2026-12 移除 */
+/* ===== ⚔️ 江湖倖存者 =====
+   遊戲本體是獨立的 jianghu/index.html（約 8MB），按「開始遊戲」才載入，全螢幕 iframe 開啟。
+   不發金幣、不上排行榜；銀兩與修煉進度由遊戲自己存在本機瀏覽器。更新遊戲只要覆蓋 jianghu/index.html。 */
+function jianghuRenderTab(e) {
+  if (!e) return;
+  if (e.querySelector("#jh-start")) return; // 分頁重繪時不重建，避免按鈕在點擊途中被換掉
+  e.innerHTML = `<div class="panel"><h2>⚔️ ${dc("江湖倖存者", "Jianghu Survivor")}</h2>
+    <p class="sub">${dc("選一位俠客，撐過五分鐘、擊敗魔頭。拖曳移動，招式自動施放。進度存在這台裝置的瀏覽器裡，不影響金幣與卡牌。", "Pick a hero, survive five minutes and defeat the demon lord. Drag to move; skills fire automatically. Progress is saved in this browser and doesn't affect coins or cards. (Game text is in Chinese.)")}</p>
+    <button class="btn full" id="jh-start">${dc("開始遊戲", "Play")}</button></div>`;
+  e.querySelector("#jh-start").onclick = jianghuOpen;
+}
+async function jianghuOpen() {
+  if (document.getElementById("jh-overlay")) return;
+  if (!(await mgFresh("jianghu"))) { ac(dc(mgName("jianghu") + " 目前由 GM 暫時關閉", mgName("jianghu") + " is temporarily closed by the GM")); return; }
+  if (document.getElementById("jh-overlay")) return; // 連點兩下只開一個
+  const bgm = document.getElementById("bgm-audio"), resume = !!bgm && !bgm.paused;
+  if (resume) bgm.pause(); // 避免兩邊背景音樂疊在一起
+  const box = document.createElement("div"); box.id = "jh-overlay";
+  box.style.cssText = "position:fixed;inset:0;z-index:99000;display:flex;flex-direction:column;background:#061618;";
+  box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 6px) 12px 6px;color:#ffe5aa;font-size:14px;">
+      <span>⚔️ ${dc("江湖倖存者", "Jianghu Survivor")}</span><button class="btn small secondary" id="jh-close">✕ ${dc("返回", "Back")}</button></div>
+    <iframe src="jianghu/index.html" title="江湖倖存者" allow="autoplay" style="flex:1;min-height:0;width:100%;border:0;"></iframe>`;
+  const overflow = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+  document.body.appendChild(box);
+  const frame = box.querySelector("iframe");
+  frame.onload = () => { try { frame.contentWindow.focus(); } catch (e) {} }; // 讓鍵盤操作直接生效
+  box.querySelector("#jh-close").onclick = () => {
+    box.remove(); document.body.style.overflow = overflow;
+    if (resume) bgm.play().catch(() => {});
+  };
+}
 /* ===== 延後載入 Lazy-load：塔羅三消 / 煉金藥水 / 塔羅彈珠（三個檔合計約 270KB）=====
    玩家第一次點進該小遊戲才下載。index.html 裡用「type=text/plain 且帶 data-lazy=m3|pot|bp 的 script 標記」
    登記檔名與版本碼（瀏覽器不會下載也不會執行；auto-update 也靠它偵測新版）。
