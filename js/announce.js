@@ -8,10 +8,14 @@
    英文版是選填：沒寫 en 的話，英文介面也顯示中文。
    這個是「每個版本一次」的更新說明；原本 GM 面板的「📜 公告 / GM 留言」另外照舊，兩者互不影響。 */
 const ANNOUNCE = {
-  v: '2026-12-04b',
-  title: '🔧 伺服器優化與玩法調整',
+  v: '2026-12-22',
+  title: '🏪 NPC 商店說明與玩法調整',
   add: [
-    '新增 <b>🏪 NPC 商店</b>（在「職業和熔爐」頁）：材料、成品、羽毛都可以直接跟 NPC 買賣，價格跟著萬物熔爐當天的分數浮動，每天都不一樣'
+    '新增 <b>🏪 NPC 商店</b>：到「職業和熔爐」頁，點上方的 <b>NPC 商店</b> 分頁，就能直接跟 NPC 買賣，不用等其他玩家',
+    '<b>可交易物品</b>：藥草、礦石、木料、藥水、飾品、武器、家具、羽毛',
+    '<b>怎麼用</b>：在物品旁填數量，按「賣出」換金幣，或按「買入」用金幣購買；單筆 5,000 金幣以上會先跳出確認',
+    '<b>價格</b>：以萬物熔爐當天的每個分數計算（1 分 = 1 金幣）。你賣給 NPC 拿 <b>60%</b>，向 NPC 買要付 <b>150%</b>。例如分數 100 的物品，賣出得 60、買入要 150',
+    '<b>每日上限</b>：每樣物品每天最多買 9,999 個，賣出不限。熔爐開啟價格浮動時，牌價每天會變（▲ 漲、▼ 跌），交易前先看「今日牌價」'
   ],
   chg: [
     '玩家拍賣行已關閉，只保留 <b>古董拍賣</b>',
@@ -21,9 +25,13 @@ const ANNOUNCE = {
   ],
   fix: [],
   en: {
-    title: '🔧 Server optimisation & game changes',
+    title: '🏪 NPC Shop guide & game changes',
     add: [
-      'New <b>🏪 NPC Shop</b> (Profession tab): buy and sell materials, crafted items and Feathers. Prices follow the Alchemy Furnace daily score, so they change every day'
+      'New <b>🏪 NPC Shop</b>: open the Profession & Furnace tab, then the <b>NPC Shop</b> sub-tab, to trade directly with an NPC',
+      '<b>Items</b>: herbs, ore, lumber, potions, accessories, weapons, furniture and Feathers',
+      '<b>How to</b>: enter a quantity, then press Sell for coins or Buy to spend them. Trades of 5,000 coins or more ask for confirmation',
+      '<b>Prices</b>: based on the item’s Alchemy Furnace score today (1 pt = 1 coin). You get <b>60%</b> when selling and pay <b>150%</b> when buying, e.g. a 100-pt item sells for 60 and costs 150',
+      '<b>Daily limit</b>: buy up to 9,999 of each item per day; selling is unlimited. When furnace price fluctuation is on, prices change daily (▲ up, ▼ down)'
     ],
     chg: [
       'The player auction house is closed; only the <b>Antique Auction</b> remains',
