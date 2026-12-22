@@ -54,7 +54,7 @@ const NB_STEPS = [
   { k: "expedition", zh: "遠征",           en: "Expedition",         hz: "選風險和時間派出遠征，時間到回來領獎勵", he: "Pick a risk level and duration, then collect the reward when it's done", visit: ["expedition"] },
   { k: "profession", zh: "職業和熔爐",     en: "Professions",        hz: "培養職業，並用熔爐製作物品", he: "Level up a profession and craft items at the furnace", visit: ["profession"] },
   { k: "games",      zh: "小遊戲",         en: "Minigames",          hz: "三消、煉金等小遊戲，玩玩看有機會賺獎勵", he: "Match-3, alchemy and more - play for a chance at rewards", visit: ["match3", "potion", "ballpit", "jianghu"] },
-  { k: "social",     zh: "好友與古董拍賣",   en: "Friends & Antiques",  hz: "加好友、看信箱，或參加古董拍賣", he: "Add friends, check your mailbox, or trade cards at the auction house", visit: ["friends", "auction"] }
+  { k: "social",     zh: "好友與古董拍賣",   en: "Friends & Antiques",  hz: "加好友、看信箱，或參加古董拍賣", he: "Add friends, check your mailbox, or bid at the antique auction", visit: ["friends", "auction"] }
 ];
 const NB_VISIT_KEYS = [].concat.apply([], NB_STEPS.map(s => s.visit || []));
 function nbGroupOf(tab) { for (const g of NB_GROUPS) if (g.tabs.indexOf(tab) >= 0) return g.k; return null; }
