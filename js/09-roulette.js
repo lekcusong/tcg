@@ -98,7 +98,7 @@ async function mgSettleDay(g,date){
   return true;
 }
 const mgDone=new Set();let mgSweepAt=0,mgSweepBusy=false,mgTimer=null;
-function mgStartTimer(){if(mgTimer)return;mgTimer=setInterval(()=>{if(zl.nickname)mgDailySweep().catch(()=>{})},60000+Math.floor(Math.random()*8000))}
+function mgStartTimer(){if(mgTimer)return;mgTimer=setInterval(()=>{if(zl.nickname&&__pollOK())mgDailySweep().catch(()=>{})},60000+Math.floor(Math.random()*8000))}
 async function mgDailySweep(force){
   if(mgSweepBusy)return;if(!force&&Date.now()-mgSweepAt<20000)return;
   mgSweepAt=Date.now();mgSweepBusy=true;

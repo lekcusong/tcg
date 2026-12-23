@@ -10,10 +10,12 @@ const MG_LIST = [
   { id: "jianghu", icon: "⚔️", zh: "江湖倖存者", en: "Jianghu Survivor" },
   { id: "starrace", icon: "🐎", zh: "賽馬場", en: "Star Race" },
   { id: "roulette", icon: "🎡", zh: "塔羅輪盤", en: "Tarot Roulette" },
-  { id: "appraise", icon: "🔍", zh: "古董鑒定", en: "Antique Appraisal" }
+  { id: "appraise", icon: "🔍", zh: "古董鑒定", en: "Antique Appraisal" },
+  { id: "worldboss", icon: "🌋", zh: "世界Boss", en: "World Boss" }
 ];
 let MG_SW = {}, MG_AT = 0;
-function mgOn(id) { return MG_SW[id] !== false; }
+// 世界Boss 預設關閉（GM 在面板按「開啟」才給玩家看）；其他沒設定過＝開啟
+function mgOn(id) { return id === "worldboss" ? MG_SW[id] === true : MG_SW[id] !== false; }
 async function mgLoad(force) {
   if (!force && Date.now() - MG_AT < 10000) return MG_SW;
   try { const r = await a.get(MG_KEY); MG_SW = r ? (JSON.parse(r.value) || {}) : {}; MG_AT = Date.now(); } catch (e) {}
@@ -123,7 +125,7 @@ async function mgToggle(id) {
 async function mgSetAll(on) {
   if (!ku()) return;
   try {
-    const p = {}; MG_LIST.forEach(g => { p[g.id] = !!on; }); await mgWrite(p);
+    const p = {}; MG_LIST.forEach(g => { if (!(on && g.id === "worldboss")) p[g.id] = !!on; }); await mgWrite(p); // 「全部開啟」不含世界Boss，要單獨開
     let recalled = 0, failed = false;
     if (!on) { try { recalled = await mgRecallTitles(MG_LIST.map(g => g.id)); } catch (e) { failed = true; } }
     await mgPaintPanel();
