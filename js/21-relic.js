@@ -49,7 +49,7 @@ async function relicDailyTick(){if(RELIC_TICK_BUSY)return{created:0};RELIC_TICK_
 function relicTickThrottled(){if(Date.now()-RELIC_TICK_AT<3e4||RELIC_TICK_BUSY)return;RELIC_TICK_AT=Date.now();relicDailyTick().then(r=>{r&&r.created>0&&("auction"===zl.tab||"collection"===zl.tab)&&Bu()}).catch(()=>{})}
 function relicPollNeeded(){const c=RELIC_CFG;if(!RELIC_CFG_LOADED||!c.enabled)return!1;const day=ys(),min=fs();return RELIC_LOCK_DAY!==day||relicSessionsFor(day,c).some(S=>!RELIC_DONE_KEYS[day+"#"+S.idx]&&min>=S.dm-5&&min<S.em)||RELIC_ACTIVE_ENDS.some(t=>t<=Date.now())}
 async function relicPoll(){if("visible"!==document.visibilityState||!zl.nickname)return;if(Date.now()-RELIC_CFG_AT>3e5)try{await relicEnsureConfig(!0)}catch(_){}if(relicPollNeeded()){const r=await relicDailyTick();r&&r.created>0&&("auction"===zl.tab||"collection"===zl.tab)&&Bu()}}
-function relicOnLogin(){(async()=>{try{await relicEnsureConfig(!0);await relicOwnerRepair();relicTitleRefresh(!0).catch(()=>{});RELIC_TICK_AT=0;relicTickThrottled()}catch(_){}})()}
+function relicOnLogin(){(async()=>{try{await relicEnsureConfig(!0);await relicOwnerRepair();relicTitleRefresh().catch(()=>{});RELIC_TICK_AT=0;relicTickThrottled()}catch(_){}})()}
 
 /* ====================================================================
    🔨 拍賣大廳（即時喊價）— 取代原本「整場掛著慢慢競標」的系統拍賣

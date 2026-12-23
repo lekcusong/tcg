@@ -209,7 +209,7 @@ async function sessionGuard(nick){
   if (SESSION_KICKED_NICK && n === SESSION_KICKED_NICK) throw new Error("session kicked");
   if (SESSION_MY_TOKEN && zl.nickname && n === sessionNick(zl.nickname) && !(await sessionCheck())) throw new Error("session kicked");
 }
-setInterval(() => { document.visibilityState === "visible" && sessionCheck(true); }, 30000 + Math.floor(Math.random() * 5000));
+// 定時檢查併入 25-bootstrap.js 的 heartbeat（閒置就停）；切回分頁／取得焦點／存檔前仍會立刻檢查
 document.addEventListener("visibilitychange", () => { document.visibilityState === "visible" && sessionCheck(true); });
 window.addEventListener("focus", () => { sessionCheck(true); });
 

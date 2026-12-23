@@ -18,7 +18,7 @@ let MG_SW = {}, MG_AT = 0;
 // 世界Boss 預設關閉（GM 在面板按「開啟」才給玩家看）；其他沒設定過＝開啟
 function mgOn(id) { return id === "worldboss" ? MG_SW[id] === true : MG_SW[id] !== false; }
 async function mgLoad(force) {
-  if (!force && Date.now() - MG_AT < 10000) return MG_SW;
+  if (!force && Date.now() - MG_AT < 60000) return MG_SW;
   try { const r = await a.get(MG_KEY); MG_SW = r ? (JSON.parse(r.value) || {}) : {}; MG_AT = Date.now(); } catch (e) {}
   return MG_SW;
 }

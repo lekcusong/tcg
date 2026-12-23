@@ -85,13 +85,19 @@ function relicTitleNoteAppraisal(nick,r){if(!nick||!r||!isFinite(Number(r.net)))
 async function relicTitleNoteSale(rec){try{const buyer=rec&&rec.currentBidder,price=Math.floor(Number(rec&&rec.currentBid)||0);if(!buyer||price<=0)return;const key="relic_bid_week:"+relicWeekKey(rec.endsAt||Date.now())+":"+buyer.toLowerCase();await Vl(key,v=>{const o=v?JSON.parse(v):null;if(o&&o.price>=price)return v;return JSON.stringify({nick:buyer,price:price,itemId:rec.itemId,at:rec.endsAt||Date.now()})},"");relicTitleRefresh(!0)}catch(_){}}
 async function relicTitleRows(prefix){const out=[];for(const r of await relicListRows(prefix))try{out.push(JSON.parse(r.value))}catch(_){}return out}
 let RELIC_TITLE_AT=0,RELIC_TITLE_BUSY=!1,RELIC_STAND=null,RELIC_STAND_AT=0;
-async function relicTitleStandings(){const wk=relicWeekKey();
+/* 排行榜算一次、大家讀同一份（config:relic_standings）；超過 maxAge 才由某一台裝置重新計算 */
+async function relicTitleStandings(maxAge){const wk=relicWeekKey(),ttl=maxAge||6e5,ok=v=>v&&v.wk===wk&&Date.now()-v.at<ttl;
+ if(RELIC_STAND&&ok({wk:RELIC_STAND.wk,at:RELIC_STAND_AT}))return RELIC_STAND;
+ try{const r=await a.get("config:relic_standings"),v=r&&JSON.parse(r.value);if(ok(v))return RELIC_STAND=v,RELIC_STAND_AT=v.at,v}catch(_){}
  const col=(await relicTitleRows("relic_owner:")).map(o=>{if(!o||!o.items||!o.nick)return null;let kinds=0,leg=0,epic=0,qty=0;for(const id of Object.keys(o.items)){const q=Math.floor(Number(o.items[id])||0),it=RELIC_BY_ID[id];if(q<=0||!it)continue;kinds++;qty+=q;"legendary"===it.tier&&leg++;"epic"===it.tier&&epic++}return{nickname:o.nick,kinds,leg,epic,qty}}).filter(x=>x&&x.kinds>0).sort((x,y)=>y.kinds-x.kinds||y.leg-x.leg||y.epic-x.epic||y.qty-x.qty||x.nickname.toLowerCase().localeCompare(y.nickname.toLowerCase()));
  const ant=(await relicTitleRows("relic_ant_week:"+wk+":")).filter(o=>o&&o.nick&&o.net>0).map(o=>({nickname:o.nick,net:o.net,n:o.n||0,lastAt:o.lastAt||0})).sort((x,y)=>y.net-x.net||x.lastAt-y.lastAt);
  const bid=(await relicTitleRows("relic_bid_week:"+wk+":")).filter(o=>o&&o.nick&&o.price>0).map(o=>({nickname:o.nick,price:o.price,itemId:o.itemId,at:o.at||0})).sort((x,y)=>y.price-x.price||x.at-y.at);
- RELIC_STAND={col,ant,bid};RELIC_STAND_AT=Date.now();return RELIC_STAND}
+ RELIC_STAND={wk,at:Date.now(),col:col.slice(0,5),ant:ant.slice(0,5),bid:bid.slice(0,5)};RELIC_STAND_AT=RELIC_STAND.at;
+ /* 讀取失敗會得到空清單，三個榜全空時不寫入共用快取 */
+ if(col.length||ant.length||bid.length)try{await a.set("config:relic_standings",JSON.stringify(RELIC_STAND))}catch(_){}
+ return RELIC_STAND}
 async function relicTitleRefresh(force){try{if(!zl.nickname||RELIC_TITLE_BUSY)return;const now=Date.now();if(now-RELIC_TITLE_AT<(force?15e3:6e5))return;RELIC_TITLE_BUSY=!0;RELIC_TITLE_AT=now;
- try{await Ws();const st=await relicTitleStandings();
+ try{await Ws();const st=await relicTitleStandings(force?6e4:6e5);
  const want={relicCollectorTop:st.col.length?st.col[0].nickname:null,relicAppraiserTop:st.ant.length?st.ant[0].nickname:null,relicBidderTop:st.bid.length?st.bid[0].nickname:null};
  for(const k of Object.keys(want))if((want[k]||null)!==(Js[k]||null))await setTitleHolder(k,want[k])}finally{RELIC_TITLE_BUSY=!1}}catch(_){RELIC_TITLE_BUSY=!1}}
 async function relicLbPanelsHtml(rk,isMe){try{if(!relicVisible())return"";const st=await relicTitleStandings(),top=a2=>a2.slice(0,5);
