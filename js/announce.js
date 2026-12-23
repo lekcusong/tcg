@@ -8,36 +8,30 @@
    英文版是選填：沒寫 en 的話，英文介面也顯示中文。
    這個是「每個版本一次」的更新說明；原本 GM 面板的「📜 公告 / GM 留言」另外照舊，兩者互不影響。 */
 const ANNOUNCE = {
-  v: '2026-12-22',
-  title: '🏪 NPC 商店說明與玩法調整',
+  v: '2026-12-23',
+  title: '🏯 武林套路上線・每晚八派大會',
   add: [
-    '新增 <b>🏪 NPC 商店</b>：到「職業和熔爐」頁，點上方的 <b>NPC 商店</b> 分頁，就能直接跟 NPC 買賣，不用等其他玩家',
-    '<b>可交易物品</b>：藥草、礦石、木料、藥水、飾品、武器、家具、羽毛',
-    '<b>怎麼用</b>：在物品旁填數量，按「賣出」換金幣，或按「買入」用金幣購買；單筆 5,000 金幣以上會先跳出確認',
-    '<b>價格</b>：以萬物熔爐當天的每個分數計算（1 分 = 1 金幣）。你賣給 NPC 拿 <b>60%</b>，向 NPC 買要付 <b>150%</b>。例如分數 100 的物品，賣出得 60、買入要 150',
-    '<b>每日上限</b>：每樣物品每天最多買 9,999 個，賣出不限。熔爐開啟價格浮動時，牌價每天會變（▲ 漲、▼ 跌），交易前先看「今日牌價」'
+    '新分頁 <b>🏯 武林套路・八派大會</b>：可以玩 <b>江湖歷練</b>（自創俠客拜入八派）和 <b>論劍</b> 對戰',
+    '<b>八派大會</b>：每晚 <b>22:00</b>（大馬時間）開場，八派抽籤、七場決勝，全服看同一屆',
+    '<b>怎麼押</b>：每人每屆固定 <b>10,000 籌碼</b>，<b>不扣金幣</b>，可押冠軍和每一場勝負，下一屆重新給',
+    '<b>排行榜獎勵</b>：按本屆淨贏籌碼排名（要大於 0），第 1／2／3 名獲得 <b>神秘碎片 ×5／×3／×2</b>',
+    '<b>開場通知</b>：開場前 5 分鐘右下角會出現按鈕，開場時跳出通知，點一下就能進場'
   ],
   chg: [
-    '玩家拍賣行已關閉，只保留 <b>古董拍賣</b>',
-    '為了讓伺服器更穩定，下列玩法已下架：<b>命運彈珠台</b>、<b>月影塔羅舖</b>、<b>江湖倖存者</b>、<b>全服數字炸彈</b>',
-    '大幅減少背景連線：畫面閒置 5 分鐘後會暫停自動更新，一動就恢復',
-    '世界Boss、賽馬場、聊天室的更新頻率調整，畫面會稍微慢幾秒更新，屬正常現象'
+    '第一次打開武林套路要下載約 <b>40MB</b>，建議用 Wi-Fi；江湖歷練的進度存在你目前使用的裝置和瀏覽器'
   ],
   fix: [],
   en: {
-    title: '🏪 NPC Shop guide & game changes',
+    title: '🏯 Wulin Forms is here, with a nightly Eight Sects Cup',
     add: [
-      'New <b>🏪 NPC Shop</b>: open the Profession & Furnace tab, then the <b>NPC Shop</b> sub-tab, to trade directly with an NPC',
-      '<b>Items</b>: herbs, ore, lumber, potions, accessories, weapons, furniture and Feathers',
-      '<b>How to</b>: enter a quantity, then press Sell for coins or Buy to spend them. Trades of 5,000 coins or more ask for confirmation',
-      '<b>Prices</b>: based on the item’s Alchemy Furnace score today (1 pt = 1 coin). You get <b>60%</b> when selling and pay <b>150%</b> when buying, e.g. a 100-pt item sells for 60 and costs 150',
-      '<b>Daily limit</b>: buy up to 9,999 of each item per day; selling is unlimited. When furnace price fluctuation is on, prices change daily (▲ up, ▼ down)'
+      'New tab <b>🏯 Wulin Cup</b>: story training and duels (game text is in Chinese)',
+      '<b>Eight Sects Cup</b>: every night at <b>22:00</b> (GMT+8), seven duels, the same cup for everyone',
+      '<b>Betting</b>: each player gets <b>10,000 chips</b> per cup. <b>No coins are spent</b>. Bet on the champion and on each match',
+      '<b>Ranking rewards</b>: top 3 by net chips won (must be above 0) get <b>Mystery Shards ×5 / ×3 / ×2</b>',
+      '<b>Alerts</b>: a button appears 5 minutes before the start and a notice pops up when it begins'
     ],
     chg: [
-      'The player auction house is closed; only the <b>Antique Auction</b> remains',
-      'To keep the server stable, these games have been retired: <b>Fate Pinball</b>, <b>Moonshadow Tarot Shop</b>, <b>Jianghu Survivors</b>, <b>Bomb Map</b>',
-      'Far fewer background requests: auto-refresh pauses after 5 minutes idle and resumes as soon as you interact',
-      'World Boss, Star Race and chat refresh a few seconds less often — this is expected'
+      'The first load is about <b>40MB</b> (Wi-Fi recommended). Story progress is saved on this device and browser'
     ],
     fix: []
   }

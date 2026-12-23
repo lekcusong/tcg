@@ -8,6 +8,7 @@ const MG_LIST = [
   { id: "potion", icon: "⚗️", zh: "煉金藥水排序", en: "Alchemy Sort" },
   { id: "ballpit", icon: "🎱", zh: "塔羅彈珠", en: "Tarot Ball Pit" },
   { id: "jianghu", icon: "⚔️", zh: "江湖倖存者", en: "Jianghu Survivor" },
+  { id: "wulin", icon: "🏯", zh: "武林套路", en: "Wulin Forms" },
   { id: "starrace", icon: "🐎", zh: "賽馬場", en: "Star Race" },
   { id: "roulette", icon: "🎡", zh: "塔羅輪盤", en: "Tarot Roulette" },
   { id: "appraise", icon: "🔍", zh: "古董鑒定", en: "Antique Appraisal" },
